@@ -1,0 +1,29 @@
+# This rule is not used by the project wip-test-operator itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants read-only access to opentable.rgw-ai.io resources.
+# This role is intended for users who need visibility into these resources
+# without permissions to modify them. It is ideal for monitoring purposes and limited-access viewing.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: wip-test-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: opentablecatalog-viewer-role
+rules:
+- apiGroups:
+  - opentable.rgw-ai.io
+  resources:
+  - opentablecatalogs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - opentable.rgw-ai.io
+  resources:
+  - opentablecatalogs/status
+  verbs:
+  - get

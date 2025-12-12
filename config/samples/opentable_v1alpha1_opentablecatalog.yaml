@@ -1,0 +1,9 @@
+apiVersion: opentable.rgw-ai.io/v1alpha1
+kind: OpenTableCatalog
+metadata:
+  labels:
+    app.kubernetes.io/name: wip-test-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: opentablecatalog-sample
+spec:
+  # TODO(user): Add fields here
